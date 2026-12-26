@@ -16,7 +16,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Fields that may benefit | quantization, transformers |
 | Relevance at conclusion | 2.40 |
 | Relevance at last commit | 2.40 |
-| DOI (Zenodo) | pending |
+| DOI (Zenodo) | [10.5281/zenodo.25664484](https://doi.org/10.5281/zenodo.25664484) (all versions); v1.0.0: [10.5281/zenodo.25664485](https://doi.org/10.5281/zenodo.25664485) |
+| Hugging Face dataset | [Vigomba/experimentsAI-E000095](https://huggingface.co/datasets/Vigomba/experimentsAI-E000095) |
 <!-- END:index-row -->
 
 Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
