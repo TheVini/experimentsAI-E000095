@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000095: Does a fixed Hadamard rotation of each ternary layer's input reduce the ternary loss penalty of a small character GPT trained from scratch?"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: CC-BY-4.0
+repository-code: "https://github.com/TheVini/experimentsAI-E000095"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Random Hadamard rotations rescue post-training ternary conversion of large language models, and BitNet v2 uses a Hadamard transform before activation quantization. We tested whether a fixed random-sign Hadamard rotation of the input of each ternary layer reduces the ternary loss penalty when a small character GPT is trained from scratch. With 12 independent tuning trials of 3 seeds per arm and 10 final seeds at d_model 64 and 128, the rotation changes the penalty by +0.8% (95% CI [-5.5%, +6.7%]) and -4.5% ([-11.9%, +2.7%]) against the pre-registered reduction of at least 25%, which is rejected at both widths; the direct loss difference between rotated and plain ternary models is within 0.012 nats/char in either direction. The rotation made runs 23% slower in this implementation. Scope is one rotation type, one corpus, two widths and 1 500 steps."
+keywords:
+  - "Hadamard rotation"
+  - "ternary"
+  - "quantization-aware training"

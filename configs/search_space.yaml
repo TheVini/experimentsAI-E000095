@@ -1,0 +1,22 @@
+# E000095. Fixed random-sign Hadamard rotation of the input of every ternary layer, character GPT (4 layers, Tiny Shakespeare), AdamW.
+# Model and schedule of E000029; tuning of E000096/E000092: 12 INDEPENDENT random-search trials per arm, 3 tuning seeds (score = mean validation loss), tuned at the same 1500 steps as the final runs.
+sampler_seed: 20261295
+n_trials: 12
+steps: 1500
+tune_seeds: [1000, 1001, 1002]
+batch_size: 64
+context: 128
+warmup_frac: 0.05
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+space:                       # log-uniform [low, high]; every arm tunes the same 3 hyperparameters (beta2 uniform)
+  lr: [1.0e-4, 1.0e-2]
+  wd: [1.0e-3, 3.0e-1]
+  beta2: [0.9, 0.999]
+widths: [64, 128]
+arms:
+  fp_d64: "full-precision GPT, d_model 64"
+  tern_d64: "absmean-ternary hidden matrices, d_model 64, no rotation"
+  rot_d64: "absmean-ternary hidden matrices, d_model 64, fixed random-sign Hadamard rotation of every ternary layer's input"
+  fp_d128: "full-precision GPT, d_model 128"
+  tern_d128: "absmean-ternary hidden matrices, d_model 128, no rotation"
+  rot_d128: "absmean-ternary hidden matrices, d_model 128, fixed random-sign Hadamard rotation of every ternary layer's input"

@@ -1,0 +1,157 @@
+id: E000095
+title: Does a fixed Hadamard rotation of each ternary layer's input reduce the ternary loss penalty of a small character GPT
+  trained from scratch?
+slug: hadamard-rotation-ternary-gpt
+status: concluded
+derived_from: E000029
+techniques:
+- Walsh-Hadamard rotation
+- ternary quantization-aware training (absmean, straight-through)
+- AdamW
+- independent tuning draws per arm
+- one-sided Welch contrast with Holm
+references:
+- title: 'RoleQ: Role-Aligned Scales for Converting Language Models to Ternary (arXiv:2610.21808), found in the 2026-12-26
+    search'
+  url: https://arxiv.org/abs/2610.21808
+  reason: random Hadamard rotation lowers the perplexity of a 1.7B ternary post-training conversion from 1245.9 to 119.8 (snippet);
+    post-training, not training from scratch
+- title: 'BitNet v2: Native 4-bit Activations with Hadamard Transformation for 1-bit LLMs (arXiv:2504.18415), found in the
+    2026-12-26 search'
+  url: https://arxiv.org/abs/2504.18415
+  reason: Hadamard transform before activation quantization in a ternary-weight model trained from scratch; rotates activations
+    that are quantized, not the input of the ternary weight
+- title: 'SpinQuant: LLM quantization with learned rotations (arXiv:2405.16406), found in the 2026-12-26 search'
+  url: https://arxiv.org/abs/2405.16406
+  reason: random Hadamard rotations beat random orthogonal ones but vary in final quality; post-training quantization
+- title: E000029 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000029
+  reason: 'parent: the character GPT and the ternary penalty at d_model 32 to 256'
+fields:
+- quantization
+- transformers
+hypothesis:
+  h1: 'In the 4-layer character GPT trained with AdamW for 1 500 steps on Tiny Shakespeare, a fixed random-sign Hadamard rotation
+    of the input of each absmean-ternary hidden layer (x -> H D x, trained weights ternary in the rotated basis) removes at
+    least 25% of the ternary loss penalty against the full-precision model, at d_model 64 and at d_model 128: L = P_rot -
+    0.75 P_tern < 0 by one-sided Welch tests, Holm over the 2 widths, 10 seeds per arm, each arm tuned with 12 independent
+    trials of 3 tuning seeds.'
+  h0: At least one width does not show a reduction of 25% (L >= 0 not rejected), or the ternary penalty itself is not above
+    zero.
+  preregistered_on: '2026-12-26'
+  preregistered_commit: a39d3550
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Hadamard rotation
+- ternary
+- quantization-aware training
+pros:
+- 'Pre-registered contrast with equal tuning (12 independent trials of 3 tuning seeds per arm) and 10 seeds per arm at two
+  widths, designed so that the ternary penalty is measured in the same experiment: the 95% bootstrap intervals of the relative
+  reduction, [-5.5%, +6.7%] at d_model 64 and [-11.9%, +2.7%] at 128, exclude the 25% threshold by a wide margin'
+- 'Gives a clear negative result for a transfer from post-training quantization: a fixed Hadamard rotation of the input of
+  ternary layers, which rescues 1.7B ternary conversions after training, does nothing when the model is trained from scratch
+  at this scale (rotated minus plain ternary -0.0014 [-0.0137, +0.0110] and +0.0042 [-0.0033, +0.0116] nats/char)'
+- Reproduces the ternary penalties of E000029 at two widths in a new set of seeds and tuning draws (0.1765 and 0.0924 nats/char)
+cons:
+- One kind of rotation (fixed random-sign Hadamard before every ternary layer, absmean scale per matrix); learned rotations,
+  rotations in some layers only, or per-channel scales are not tested, so the result does not say that no rotation can help
+- A small character GPT (0.2 to 0.8 million parameters), 1 500 steps, one corpus, two widths; the effect of rotations on outlier-heavy
+  large models is outside this setting, and at d_model 256 the penalty is already small
+- The rotation is a dense matmul here and made each run 23% slower (27 s against 22 s); no speed advantage of a fast transform
+  is measured; only the null direction is tested with a pre-registered threshold (the equivalence of rotated and plain ternary
+  is exploratory)
+potential_benefits: 'Spares the cost of adding a Hadamard rotation to ternary quantization-aware training of small models:
+  no measurable benefit at two widths, plus a 23% slowdown in this implementation'
+conclusion: 'H1 is not supported, and clearly so: a fixed random-sign Hadamard rotation of the input of each ternary layer
+  does not reduce the ternary loss penalty of the character GPT at either width. At d_model 64 the penalty is 0.1765 nats/char
+  without the rotation and 0.1752 with it (relative reduction +0.8%, 95% bootstrap CI [-5.5%, +6.7%]); at d_model 128 it is
+  0.0924 and 0.0966 (reduction -4.5% [-11.9%, +2.7%]); the contrast L = P_rot - 0.75 P_tern is +0.0428 [+0.0321, +0.0534]
+  and +0.0273 [+0.0204, +0.0341], so the 25% reduction is far from shown (Holm p = 1) and the upper limits of the intervals
+  (6.7% and 2.7%) exclude it. The direct difference rotated - plain ternary is -0.0014 nats/char [-0.0137, +0.0110] at 64
+  and +0.0042 [-0.0033, +0.0116] at 128 (exploratory), i.e. no effect in either direction larger than about 0.012, while the
+  rotation costs 23% more time per run (27 s against 22 s, a dense matmul here). The ternary penalties themselves reproduce
+  E000029 (0.178 and 0.118 there). The expectation written before the run (a positive reduction below 25%, possibly near 25%
+  at d_model 64) was wrong: the reduction is about zero. No run diverged (60 final runs).'
+abstract: Random Hadamard rotations rescue post-training ternary conversion of large language models, and BitNet v2 uses a
+  Hadamard transform before activation quantization. We tested whether a fixed random-sign Hadamard rotation of the input
+  of each ternary layer reduces the ternary loss penalty when a small character GPT is trained from scratch. With 12 independent
+  tuning trials of 3 seeds per arm and 10 final seeds at d_model 64 and 128, the rotation changes the penalty by +0.8% (95%
+  CI [-5.5%, +6.7%]) and -4.5% ([-11.9%, +2.7%]) against the pre-registered reduction of at least 25%, which is rejected at
+  both widths; the direct loss difference between rotated and plain ternary models is within 0.012 nats/char in either direction.
+  The rotation made runs 23% slower in this implementation. Scope is one rotation type, one corpus, two widths and 1 500 steps.
+concluded_on: '2026-12-26'
+findings:
+- id: F-185
+  kind: negative
+  statement: 'A fixed random-sign Hadamard rotation of the input of every ternary layer does not reduce the ternary loss penalty
+    of the character GPT trained from scratch: the relative reduction is +0.8% (95% bootstrap CI -5.5% to +6.7%) at d_model
+    64 and -4.5% (-11.9% to +2.7%) at 128 against the pre-registered 25% (10 seeds, equal tuning, Holm p = 1 at both widths).'
+- id: F-186
+  kind: 'null'
+  statement: The loss difference between rotated and plain ternary models is -0.0014 nats/char (95% CI -0.0137 to +0.0110)
+    at d_model 64 and +0.0042 (-0.0033 to +0.0116) at 128, i.e. no effect in either direction larger than about 0.012, while
+    the dense Hadamard matmul makes each training run 23% slower (27 s against 22 s); the ternary penalties without rotation,
+    0.1765 and 0.0924, reproduce E000029 (0.178 and 0.118).
+ers:
+  conclusion:
+    date: '2026-12-26'
+    N: 2.5
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-26 searches (snippet-level) found random Hadamard rotations for post-training ternary conversion,
+        BitNet v2''s Hadamard transform before activation quantization and SpinQuant''s rotations, but no test of a rotation
+        before ternary weight layers in training from scratch: a known technique moved to a setting where the searches found
+        no test.'
+      E: 'The pre-registered 25% reduction is rejected at both widths with 10 seeds and equal tuning: the bootstrap intervals
+        of the reduction ([-5.5%, +6.7%] and [-11.9%, +2.7%]) exclude 25%, and the direct differences are within about 0.012
+        nats/char; one corpus and two widths, and the null direction is not a pre-registered equivalence test.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit a39d3550); one-command script; Tiny Shakespeare
+        download only; 01:39:45 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on a small character model; no application.'
+      A: 'Practical value is to skip it: a Hadamard rotation before ternary layers gives no gain at two widths of a small
+        ternary GPT (reduction about zero) and made training 23% slower in this implementation.'
+      C: Ternary and 1.58-bit language models and rotation-based quantization are active topics in the 2026 papers returned
+        by the searches.
+    search_queries:
+    - random Hadamard rotation before ternary weight layer quantization-aware training from scratch small transformer language
+      model
+    - rotation of activations or weights improves BitNet 1.58-bit ternary training QAT Hadamard outliers loss gap full precision
+  last_commit:
+    date: '2026-12-26'
+    N: 2.5
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-26 searches (snippet-level) found random Hadamard rotations for post-training ternary conversion,
+        BitNet v2''s Hadamard transform before activation quantization and SpinQuant''s rotations, but no test of a rotation
+        before ternary weight layers in training from scratch: a known technique moved to a setting where the searches found
+        no test.'
+      E: 'The pre-registered 25% reduction is rejected at both widths with 10 seeds and equal tuning: the bootstrap intervals
+        of the reduction ([-5.5%, +6.7%] and [-11.9%, +2.7%]) exclude 25%, and the direct differences are within about 0.012
+        nats/char; one corpus and two widths, and the null direction is not a pre-registered equivalence test.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit a39d3550); one-command script; Tiny Shakespeare
+        download only; 01:39:45 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on a small character model; no application.'
+      A: 'Practical value is to skip it: a Hadamard rotation before ternary layers gives no gain at two widths of a small
+        ternary GPT (reduction about zero) and made training 23% slower in this implementation.'
+      C: Ternary and 1.58-bit language models and rotation-based quantization are active topics in the 2026 papers returned
+        by the searches.
+    search_queries:
+    - random Hadamard rotation before ternary weight layer quantization-aware training from scratch small transformer language
+      model
+    - rotation of activations or weights improves BitNet 1.58-bit ternary training QAT Hadamard outliers loss gap full precision
