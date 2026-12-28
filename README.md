@@ -14,8 +14,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Conclusion | H1 is not supported, and clearly so: a fixed random-sign Hadamard rotation of the input of each ternary layer does not reduce the ternary loss penalty of the character GPT at either width. At d_model 64 the penalty is 0.1765 nats/char without the rotation and 0.1752 with it (relative reduction +0.8%, 95% bootstrap CI [-5.5%, +6.7%]); at d_model 128 it is 0.0924 and 0.0966 (reduction -4.5% [-11.9%, +2.7%]); the contrast L = P_rot - 0.75 P_tern is +0.0428 [+0.0321, +0.0534] and +0.0273 [+0.0204, +0.0341], so the 25% reduction is far from shown (Holm p = 1) and the upper limits of the intervals (6.7% and 2.7%) exclude it. The direct difference rotated - plain ternary is -0.0014 nats/char [-0.0137, +0.0110] at 64 and +0.0042 [-0.0033, +0.0116] at 128 (exploratory), i.e. no effect in either direction larger than about 0.012, while the rotation costs 23% more time per run (27 s against 22 s, a dense matmul here). The ternary penalties themselves reproduce E000029 (0.178 and 0.118 there). The expectation written before the run (a positive reduction below 25%, possibly near 25% at d_model 64) was wrong: the reduction is about zero. No run diverged (60 final runs). |
 | Concluded on | 2026-12-26 |
 | Fields that may benefit | quantization, transformers |
-| Relevance at conclusion | 2.40 |
-| Relevance at last commit | 2.40 |
+| Relevance at conclusion | 2.28N 2.5 · E 2.5 · R 3 · T 1.25 · A 1 · C 3 |
+| Relevance at last commit | 2.28N 2.5 · E 2.5 · R 3 · T 1.25 · A 1 · C 3 |
 | DOI (Zenodo) | [10.5281/zenodo.25664484](https://doi.org/10.5281/zenodo.25664484) (all versions); v1.0.0: [10.5281/zenodo.25664485](https://doi.org/10.5281/zenodo.25664485) |
 | Hugging Face dataset | [Vigomba/experimentsAI-E000095](https://huggingface.co/datasets/Vigomba/experimentsAI-E000095) |
 <!-- END:index-row -->
@@ -24,7 +24,9 @@ Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/
 
 Browse all published experiments on the Hugging Face Space: [Vigomba/experimentsAI](https://huggingface.co/spaces/Vigomba/experimentsAI).
 
-Status: **concluded** · Concluded on: 2026-12-26 · ERS at conclusion: 2.40 · ERS at last commit: 2.40 · Total processing time: 01:39:45 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · New experiment (queue of 2026-12-25) · Plan pre-registered by the commit named in `experiment.yaml` (`hypothesis.preregistered_commit`), pushed to `origin/exp/E000095` before the first tuning run.
+> **ERS re-scored on 2026-12-27:** ERS at conclusion 2.40 to 2.28 (E 3.0 to 2.5). Results, code and data are unchanged; only the relevance score was revised after a review of identical score vectors (see section 5 and `experiment.yaml`, `rescored_on`). The six components (N novelty, E evidence, R reproducibility, T readiness, A applicability, C timeliness) are shown under each ERS in the tables.
+
+Status: **concluded** · Concluded on: 2026-12-26 · ERS at conclusion: 2.28 · ERS at last commit: 2.28 · Total processing time: 01:39:45 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · New experiment (queue of 2026-12-25) · Plan pre-registered by the commit named in `experiment.yaml` (`hypothesis.preregistered_commit`), pushed to `origin/exp/E000095` before the first tuning run.
 
 ## 1. Intention and hypothesis
 
@@ -125,12 +127,12 @@ Exploratory (uncorrected): direct difference rotated - plain ternary and rotated
 
 ## 5. Relevance score
 
-Both dates: 2026-12-26. Scored from scratch for this experiment against the rubric anchors, re-read before scoring (N: "known method on a new dataset" = 1 and "combination not found in a documented literature search" = 3; a known technique moved from post-training quantization to training from scratch where the searches found no test, scored 2.5; E: anchor 3 is |d| >= 0.5 with p < 0.05 or equivalence and a confirmed negative scores 3, anchor 5 needs 10 seeds and 2+ datasets; 10 seeds, 2 widths, a decisive rejection of the threshold by the confidence limits but one dataset and no pre-registered equivalence, scored 3.0; A: "gain only in a narrow toy setting" = 1; no gain to adopt, scored 1.0; C: "active topic" = 3, scored 3.0). Hand computation: 0.25·2.5 + 0.25·3.0 + 0.15·3.0 + 0.10·1.25 + 0.15·1.0 + 0.10·3.0 = 0.625 + 0.750 + 0.450 + 0.125 + 0.150 + 0.300 = 2.400. ERS = **2.40** (N 2.5, E 3.0, R 3.0, T 1.25, A 1.0, C 3.0).
+Both dates: 2026-12-26. Scored from scratch for this experiment against the rubric anchors, re-read before scoring (N: "known method on a new dataset" = 1 and "combination not found in a documented literature search" = 3; a known technique moved from post-training quantization to training from scratch where the searches found no test, scored 2.5; E: anchor 3 is |d| >= 0.5 with p < 0.05 or equivalence and a confirmed negative scores 3, anchor 5 needs 10 seeds and 2+ datasets; 10 seeds, 2 widths, a decisive rejection of the threshold by the confidence limits but one dataset and no pre-registered equivalence, scored 3.0; A: "gain only in a narrow toy setting" = 1; no gain to adopt, scored 1.0; C: "active topic" = 3, scored 3.0). Hand computation: 0.25·2.5 + 0.25·2.5 + 0.15·3.0 + 0.10·1.25 + 0.15·1.0 + 0.10·3.0 = 0.625 + 0.625 + 0.450 + 0.125 + 0.150 + 0.300 = 2.275. ERS = **2.28** (N 2.5, E 2.5, R 3.0, T 1.25, A 1.0, C 3.0; 2.2750 rounded half-up). Re-scored on 2026-12-27 (was 2.40): E evidence 3.0 to 2.5.5, E 3.0, R 3.0, T 1.25, A 1.0, C 3.0).
 
 | Criterion | Score | Justification |
 |---|---|---|
 | N novelty | 2.5 | The two 2026-12-26 searches (snippet-level) found random Hadamard rotations for post-training ternary conversion, BitNet v2's Hadamard transform before activation quantization and SpinQuant's rotations, but no test of a rotation before ternary weight layers in training from scratch: a known technique moved to a setting where the searches found no test. |
-| E evidence | 3.0 | The pre-registered 25% reduction is rejected at both widths with 10 seeds and equal tuning: the bootstrap intervals of the reduction ([-5.5%, +6.7%] and [-11.9%, +2.7%]) exclude 25%, and the direct differences are within about 0.012 nats/char; one corpus and two widths, and the null direction is not a pre-registered equivalence test. |
+| E evidence | 2.5 | The pre-registered 25% reduction is rejected at both widths with 10 seeds and equal tuning: the bootstrap intervals of the reduction ([-5.5%, +6.7%] and [-11.9%, +2.7%]) exclude 25%, and the direct differences are within about 0.012 nats/char; one corpus and two widths, and the null direction is not a pre-registered equivalence test. Re-scored on 2026-12-27 from 3.0 to 2.5: the null result rejects the 25% reduction through bootstrap intervals, but it is not a pre-registered equivalence test (TOST), and the rubric scores a confirmed equivalence at 3. |
 | R reproducibility | 3.0 | Pinned uv.lock, committed code, plan pushed before the first run (commit a39d3550); one-command script; Tiny Shakespeare download only; 01:39:45 of summed run time; no clean-clone run and no third-party reproduction. |
 | T readiness | TRL 3 (T = 1.25) | TRL 3: laboratory experiment on a small character model; no application. |
 | A applicability | 1.0 | Practical value is to skip it: a Hadamard rotation before ternary layers gives no gain at two widths of a small ternary GPT (reduction about zero) and made training 23% slower in this implementation. |
@@ -142,18 +144,19 @@ Search queries: "random Hadamard rotation before ternary weight layer quantizati
 
 ### 5.1 ERS validation: WARN
 
-`tools/validate_ers.py` run on 2026-12-26: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
+`tools/validate_ers.py` run on 2026-12-27: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
 
 | Experiment | N | E | R | TRL | T | A | C | ERS (conclusion) |
 |---|---|---|---|---|---|---|---|---|
-| E000089 | 2.0 | 2.5 | 3.0 | 3 | 1.25 | 1.5 | 3.0 | 2.23 |
 | E000090 | 2.5 | 4.0 | 3.0 | 3 | 1.25 | 2.0 | 3.0 | 2.80 |
 | E000091 | 2.5 | 4.0 | 3.0 | 3 | 1.25 | 1.5 | 2.5 | 2.68 |
+| E000092 | 1.5 | 3.0 | 3.0 | 3 | 1.25 | 1.0 | 3.0 | 2.15 |
 | E000093 | 2.5 | 3.0 | 3.0 | 3 | 1.25 | 1.5 | 3.0 | 2.48 |
 | E000094 | 2.0 | 4.0 | 3.0 | 3 | 1.25 | 1.5 | 2.5 | 2.55 |
-| **E000095 (this)** | 2.5 | 3.0 | 3.0 | 3 | 1.25 | 1.0 | 3.0 | 2.40 |
+| **E000095 (this)** | 2.5 | 2.5 | 3.0 | 3 | 1.25 | 1.0 | 3.0 | 2.28 |
 
-- WARN: R: sentence identical to E000089: "no clean-clone run and no third-party reproduction...."  [+4 more previous experiments]
+- WARN: R: sentence identical to E000090: "no clean-clone run and no third-party reproduction...."  [+4 more previous experiments]
+- WARN: T: justification text identical to E000092
 
 <!-- END:ers-validation -->
 

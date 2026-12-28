@@ -104,7 +104,7 @@ ers:
   conclusion:
     date: '2026-12-26'
     N: 2.5
-    E: 3.0
+    E: 2.5
     R: 3.0
     trl: 3
     A: 1.0
@@ -116,7 +116,9 @@ ers:
         no test.'
       E: 'The pre-registered 25% reduction is rejected at both widths with 10 seeds and equal tuning: the bootstrap intervals
         of the reduction ([-5.5%, +6.7%] and [-11.9%, +2.7%]) exclude 25%, and the direct differences are within about 0.012
-        nats/char; one corpus and two widths, and the null direction is not a pre-registered equivalence test.'
+        nats/char; one corpus and two widths, and the null direction is not a pre-registered equivalence test. Re-scored on
+        2026-12-27 from 3.0 to 2.5: the null result rejects the 25% reduction through bootstrap intervals, but it is not a
+        pre-registered equivalence test (TOST), and the rubric scores a confirmed equivalence at 3.'
       R: Pinned uv.lock, committed code, plan pushed before the first run (commit a39d3550); one-command script; Tiny Shakespeare
         download only; 01:39:45 of summed run time; no clean-clone run and no third-party reproduction.
       T: 'TRL 3: laboratory experiment on a small character model; no application.'
@@ -128,10 +130,11 @@ ers:
     - random Hadamard rotation before ternary weight layer quantization-aware training from scratch small transformer language
       model
     - rotation of activations or weights improves BitNet 1.58-bit ternary training QAT Hadamard outliers loss gap full precision
+    rescored_on: '2026-12-27'
   last_commit:
     date: '2026-12-26'
     N: 2.5
-    E: 3.0
+    E: 2.5
     R: 3.0
     trl: 3
     A: 1.0
@@ -143,7 +146,9 @@ ers:
         no test.'
       E: 'The pre-registered 25% reduction is rejected at both widths with 10 seeds and equal tuning: the bootstrap intervals
         of the reduction ([-5.5%, +6.7%] and [-11.9%, +2.7%]) exclude 25%, and the direct differences are within about 0.012
-        nats/char; one corpus and two widths, and the null direction is not a pre-registered equivalence test.'
+        nats/char; one corpus and two widths, and the null direction is not a pre-registered equivalence test. Re-scored on
+        2026-12-27 from 3.0 to 2.5: the null result rejects the 25% reduction through bootstrap intervals, but it is not a
+        pre-registered equivalence test (TOST), and the rubric scores a confirmed equivalence at 3.'
       R: Pinned uv.lock, committed code, plan pushed before the first run (commit a39d3550); one-command script; Tiny Shakespeare
         download only; 01:39:45 of summed run time; no clean-clone run and no third-party reproduction.
       T: 'TRL 3: laboratory experiment on a small character model; no application.'
@@ -155,3 +160,4 @@ ers:
     - random Hadamard rotation before ternary weight layer quantization-aware training from scratch small transformer language
       model
     - rotation of activations or weights improves BitNet 1.58-bit ternary training QAT Hadamard outliers loss gap full precision
+    rescored_on: '2026-12-27'
